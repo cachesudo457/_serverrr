@@ -9,6 +9,13 @@ jobs:
         with: { distribution: temurin, java-version: '21' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.10.2' }
-      - run: gradle build --stacktrace
+      - name: Unzip if needed
+        run: if [ -f server.zip ]; then unzip -o server.zip; fi
+      - name: Build
+        run: |
+          file=$(find . -name build.gradle | head -n 1)
+          if [ -z "$file" ]; then echo "error: build.gradle not found"; ls -R; exit 1; fi
+          cd "$(dirname "$file")"
+          gradle build --stacktrace
       - uses: actions/upload-artifact@v4
-        with: { name: mod-jar, path: build/libs/*.jar }
+        with: { name: mod-jar, path: '**/build/libs/*.jar' }
