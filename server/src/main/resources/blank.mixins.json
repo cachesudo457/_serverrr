@@ -1,7 +1,0 @@
-{
-  "required": true,
-  "package": "dev.blank.mixin",
-  "compatibilityLevel": "JAVA_21",
-  "client": ["PlayerInfoMixin", "TabNameMixin", "BlackoutMixin"],
-  "injectors": { "defaultRequire": 1 }
-}
